@@ -92,7 +92,7 @@ def convert_absolute_to_relative_se2_array(
 
     points_rel = state_se2_array - origin_array
     points_rel[..., :2] = points_rel[..., :2] @ R.T
-    points_rel[:, 2] = normalize_angle(points_rel[:, 2])
+    points_rel[..., 2] = normalize_angle(points_rel[..., 2])
 
     return points_rel
 
